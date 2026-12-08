@@ -1,7 +1,6 @@
 # 1267E Override
 
-1267E Override is a VEX V5 robot project written in C++ with VEXcode-compatible
-tools. It contains competition callbacks, drivetrain control, an inertial
+This is the Official 1267E Override robot code written in C++ with VEXcode. It contains competition callbacks, drivetrain control, an inertial
 sensor setup, and mechanisms for a four-bar and claw.
 
 ## Project journey
@@ -31,9 +30,9 @@ controller, an inertial sensor, a two-motor four-bar, and a claw motor.
 ## Current program behavior
 
 - `pre_auton` calibrates the inertial sensor before the match.
-- `autonomous` currently attempts a 36-inch PID drive.
-- `usercontrol` uses controller Axis 3 for forward/reverse and Axis 1 for
-  turning. The L1 and R1 buttons move the four-bar in opposite directions.
+- `autonomous` is currently only there to test and debug the PID drive loop. A full autonomous program will be built soon.
+- `usercontrol` currently uses controller Axis 3 for forward/reverse and Axis 1 for
+  turning — later will use both x/y-axises on both sticks for ease. The L1 and R1 buttons move the four-bar in opposite directions.
 
 The PID routine is experimental: its wheel measurements and gains are
 initialized to zero, and its control loop still needs completion. Do not rely
