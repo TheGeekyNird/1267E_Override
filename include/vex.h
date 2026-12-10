@@ -6,13 +6,6 @@
 #include "v5.h"
 #include "v5_vcs.h"
 
-extern vex::motor_group leftSide;
-extern vex::motor_group rightSide;
-extern vex::inertial inertial1;
-extern vex::brain Brain;
-extern vex::motor fourBarL;
-extern vex::motor fourBarR;
-
 
 #define waitUntil(condition)                                                   \
   do {                                                                         \
