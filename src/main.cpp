@@ -19,7 +19,7 @@ motor_group leftSide = motor_group(FL, BL);
 motor_group rightSide = motor_group(FR, BR);
 motor_group fourBar = motor_group(fourBarL, fourBarR);
 
-
+int autonSelector; //Global instance... let's just say I forgot this for a minute...
 
 void usercontrol(void) {
     
@@ -78,12 +78,27 @@ void pre_auton(void) {
         }
         wait(20, msec);
     }
+
+    while (true) {
+        if (Con1.ButtonRight.PRESSED && autonSelector < 2) {
+            autonSelector++;
+        }
+        if (Con1.ButtonLeft.PRESSED && autonSelector > 1) {
+            autonSelector--;
+        }
+        Con1.Screen.clearScreen();
+        Con1.Screen.setCursor(2,2);
+        Con1.Screen.print("Auton: ", autonSelector);
+    }
 }
 
 
 void autonomous(void) {
-    drivePID(4);
-    drivePID(-4);
+    drivePID(-2);
+    repeat(autonSelector) {
+        drivePID(2);
+        drivePID(-2);
+    }
 }
 
 
