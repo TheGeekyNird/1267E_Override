@@ -89,7 +89,7 @@ void turnPID(double desiredDegrees) {
 
         double motorPower = (turnKP * error + turnKI * integral + turnKD * derivative);
         leftSide.spin(forward, motorPower, percent);
-        rightSide.spin(forward, -motorPower, percent);
+        rightSide.spin(reverse, motorPower, percent);
         
         if (fabs(error) < turnErrorThreshold) {
             break;
